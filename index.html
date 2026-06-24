@@ -3,16 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- ✏️ Change the tab title here -->
   <title>Ya Malak 💌</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- ============================================================
-       FLOATING HEARTS BACKGROUND (pure CSS, no JS)
-       These are decorative elements that float up behind everything
-       ============================================================ -->
+  <!-- FLOATING HEARTS BACKGROUND -->
   <div class="hearts-bg" aria-hidden="true">
     <span class="heart h1">♥</span>
     <span class="heart h2">♡</span>
@@ -26,19 +22,12 @@
     <span class="heart h10">✧</span>
   </div>
 
-  <!-- ============================================================
-       PAGE 1 — THE QUESTION
-       The first thing Malak sees when she opens the link
-       ============================================================ -->
+  <!-- PAGE 1 — THE QUESTION -->
   <section class="page" id="page1">
     <div class="card">
-
-      <!-- Sparkle decoration -->
       <div class="sparkle-row" aria-hidden="true">✦ ✧ ✦ ✧ ✦</div>
-
       <!-- ✏️ Change the big emoji here -->
       <div class="big-emoji">🌸</div>
-
       <!-- ✏️ Change the main question text here -->
       <h1 class="question-text">
         Malak,<br/>
@@ -46,31 +35,23 @@
         wa ta daba<br/>
         7al y7dar?
       </h1>
-
       <!-- ✏️ Change the button text here -->
-      <!-- This anchor link jumps to #page2, the CSS :target trick does the rest -->
       <a href="#page2" class="btn btn-yes">
         Ok daba ndiro 7al 💕
       </a>
-
-      <!-- Sparkle decoration -->
       <div class="sparkle-row" aria-hidden="true">✧ ✦ ✧ ✦ ✧</div>
-
     </div>
   </section>
 
-  <!-- ============================================================
-       PAGE 2 — THE CHOICE
-       The funny "running away" button page
-       ============================================================ -->
+  <!-- PAGE 2 — THE CHOICE
+       The runaway button uses a hidden checkbox trick so it works on mobile tap.
+       Tapping the label (styled as the button) checks the checkbox,
+       which triggers the CSS :checked sibling selector to fling the button away. -->
   <section class="page" id="page2">
     <div class="card">
-
       <div class="sparkle-row" aria-hidden="true">✦ ✧ ✦ ✧ ✦</div>
-
       <!-- ✏️ Change the emoji here -->
       <div class="big-emoji">🤭</div>
-
       <!-- ✏️ Change the sub-question text here -->
       <h2 class="question-text">
         Yallah,<br/>
@@ -78,45 +59,36 @@
       </h2>
 
       <div class="choices">
+        <!-- Hidden checkbox — the CSS engine listens for :checked on this -->
+        <input type="checkbox" id="runaway-trigger" class="runaway-check" />
 
-        <!-- ✏️ Change the "wrong" button text here -->
-        <!-- This button runs away on hover using only CSS transforms — no JS! -->
-        <div class="runaway-wrapper">
-          <button class="btn btn-no" tabindex="-1" aria-label="button that runs away">
-            makan7mlkch 🚫
-          </button>
-        </div>
+        <!-- ✏️ Change the "no" button text here -->
+        <!-- The <label> looks like a button; tapping it checks the box above -->
+        <label for="runaway-trigger" class="btn btn-no" id="noBtn">
+          makan7mlkch 🚫
+        </label>
 
         <!-- ✏️ Change the "yes" button text here -->
-        <!-- This goes to the final page -->
         <a href="#page3" class="btn btn-yes">
           hehehheehehe nchdek nbosk 😘
         </a>
-
       </div>
 
-      <!-- Small hint text so she knows the no button is a joke -->
-      <!-- ✏️ Change or remove this hint text -->
+      <!-- ✏️ Change or remove this hint -->
       <p class="hint">* had button ma kayhmlch ghi kolchi 🙈</p>
 
       <div class="sparkle-row" aria-hidden="true">✧ ✦ ✧ ✦ ✧</div>
-
     </div>
   </section>
 
-  <!-- ============================================================
-       FINAL PAGE — THE DRAMATIC CONFESSION
-       The big romantic ending
-       ============================================================ -->
+  <!-- FINAL PAGE — THE DRAMATIC CONFESSION -->
   <section class="page" id="page3">
     <div class="card card-final">
-
       <!-- Animated hearts burst -->
       <div class="hearts-burst" aria-hidden="true">
         <span>💖</span><span>💗</span><span>💕</span>
         <span>💓</span><span>💞</span><span>💝</span>
       </div>
-
       <!-- ✏️ Change the final dramatic message here -->
       <h1 class="final-text">
         AHHH
@@ -124,27 +96,14 @@
         <span class="name-pop">YA MALAK</span>,
         <span class="name-pop">YA MALAK</span>,
       </h1>
-
       <!-- ✏️ Change the second line of the final message here -->
       <p class="final-subtitle">
         glt lik AI howa rebna 🤲✨
       </p>
-
-      <!-- ✏️ Change or remove the little closing note -->
-      <p class="closing-note">
-        w nti ghir kanit tbak hna f qalbi 💌
-      </p>
-
-      <!-- A little restart link if she wants to go back to the beginning -->
-      <a href="#page1" class="btn btn-restart">
-        mn l bida zid 🔁
-      </a>
-
       <!-- Sparkle footer -->
       <div class="sparkle-row big-sparkle" aria-hidden="true">
         ✦ ✧ ✦ 💕 ✦ ✧ ✦
       </div>
-
     </div>
   </section>
 
