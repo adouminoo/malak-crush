@@ -1,0 +1,474 @@
+/* ================================================================
+   MALAK CONFESSION WEBSITE — style.css
+   Pure CSS, no JavaScript. Uses :target for page switching.
+   ✏️  Edit color variables at the top to restyle the whole site.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   DESIGN TOKENS — change these to restyle everything
+   ---------------------------------------------------------------- */
+:root {
+  --pink-light:    #ffe4f0;
+  --pink-mid:      #ffb3d4;
+  --pink-deep:     #e8629a;
+  --purple-light:  #f3e8ff;
+  --purple-mid:    #c084fc;
+  --purple-deep:   #7c3aed;
+  --blush:         #fce7f3;
+  --text-dark:     #4a1942;
+  --text-mid:      #7e3a6e;
+  --white:         #ffffff;
+  --card-bg:       rgba(255, 255, 255, 0.72);
+  --shadow:        0 8px 40px rgba(196, 80, 145, 0.18);
+  --radius:        2rem;
+}
+
+/* ----------------------------------------------------------------
+   RESET & BASE
+   ---------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Georgia', 'Palatino Linotype', serif;
+  background: linear-gradient(135deg, var(--pink-light) 0%, var(--purple-light) 50%, var(--pink-light) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text-dark);
+}
+
+/* ----------------------------------------------------------------
+   FLOATING HEARTS BACKGROUND
+   Pure CSS keyframe animation — hearts float up endlessly
+   ---------------------------------------------------------------- */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -10%;
+  font-size: 1.4rem;
+  opacity: 0;
+  animation: floatUp linear infinite;
+  color: var(--pink-deep);
+}
+
+/* Each heart gets its own position and timing */
+.h1  { left: 5%;   animation-duration: 9s;  animation-delay: 0s;    font-size: 1.2rem; color: var(--pink-deep); }
+.h2  { left: 15%;  animation-duration: 12s; animation-delay: 1.5s;  font-size: 1.6rem; color: var(--purple-mid); }
+.h3  { left: 25%;  animation-duration: 8s;  animation-delay: 3s;    font-size: 1.0rem; color: var(--pink-mid); }
+.h4  { left: 38%;  animation-duration: 11s; animation-delay: 0.5s;  font-size: 1.3rem; color: var(--purple-deep); }
+.h5  { left: 50%;  animation-duration: 10s; animation-delay: 2s;    font-size: 1.5rem; color: var(--pink-deep); }
+.h6  { left: 62%;  animation-duration: 7s;  animation-delay: 4s;    font-size: 0.9rem; color: var(--purple-mid); }
+.h7  { left: 72%;  animation-duration: 13s; animation-delay: 1s;    font-size: 1.4rem; color: var(--pink-mid); }
+.h8  { left: 82%;  animation-duration: 9s;  animation-delay: 3.5s;  font-size: 1.1rem; color: var(--purple-deep); }
+.h9  { left: 90%;  animation-duration: 11s; animation-delay: 0.8s;  font-size: 1.6rem; color: var(--pink-deep); }
+.h10 { left: 96%;  animation-duration: 8s;  animation-delay: 2.5s;  font-size: 1.2rem; color: var(--purple-mid); }
+
+@keyframes floatUp {
+  0%   { transform: translateY(0)   rotate(0deg)   scale(0.8); opacity: 0; }
+  10%  { opacity: 0.7; }
+  80%  { opacity: 0.5; }
+  100% { transform: translateY(-110vh) rotate(25deg) scale(1.2); opacity: 0; }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .heart { animation: none; opacity: 0.15; }
+}
+
+/* ----------------------------------------------------------------
+   PAGE SECTIONS — CSS-only "page switch" using :target
+   All pages stack; only #page1 is visible by default.
+   Clicking an anchor link (#page2, #page3) triggers :target.
+   ---------------------------------------------------------------- */
+.page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 1;
+
+  /* Hidden by default */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(30px) scale(0.97);
+  transition: opacity 0.55s cubic-bezier(.4,0,.2,1),
+              transform 0.55s cubic-bezier(.4,0,.2,1);
+}
+
+/* Page 1 is visible by default (no :target needed) */
+#page1 {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0) scale(1);
+}
+
+/* When any other page is targeted, hide page 1 */
+#page2:target ~ #page1,
+#page3:target ~ #page1 {
+  /* Can't directly un-target, so we use sibling tricks.
+     The pages are ordered 1, 2, 3 in HTML, so we use
+     a wrapper trick instead — pages fade in on :target */
+}
+
+/* Show whichever page is currently targeted */
+.page:target {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0) scale(1);
+}
+
+/* Hide page1 when page2 or page3 is targeted
+   (We do this by overlaying page2/3 on top with z-index) */
+#page2:target,
+#page3:target {
+  z-index: 2;
+}
+
+/* ----------------------------------------------------------------
+   CARD — the frosted glass content container
+   ---------------------------------------------------------------- */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2rem 2rem;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  animation: cardPop 0.6s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+.card-final {
+  max-width: 500px;
+  background: linear-gradient(145deg,
+    rgba(255, 230, 240, 0.85),
+    rgba(243, 232, 255, 0.85));
+}
+
+@keyframes cardPop {
+  from { transform: scale(0.88) translateY(20px); opacity: 0; }
+  to   { transform: scale(1)    translateY(0);    opacity: 1; }
+}
+
+/* ----------------------------------------------------------------
+   SPARKLE DECORATIONS
+   ---------------------------------------------------------------- */
+.sparkle-row {
+  font-size: 0.9rem;
+  letter-spacing: 0.4rem;
+  color: var(--purple-mid);
+  animation: twinkle 2.5s ease-in-out infinite alternate;
+}
+
+.big-sparkle {
+  font-size: 1.1rem;
+  letter-spacing: 0.6rem;
+  color: var(--pink-deep);
+}
+
+@keyframes twinkle {
+  from { opacity: 0.5; transform: scale(0.97); }
+  to   { opacity: 1;   transform: scale(1.03); }
+}
+
+/* ----------------------------------------------------------------
+   EMOJI
+   ---------------------------------------------------------------- */
+.big-emoji {
+  font-size: 3.5rem;
+  line-height: 1;
+  animation: wiggle 3s ease-in-out infinite;
+  display: block;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-6deg) scale(1);    }
+  25%       { transform: rotate(6deg)  scale(1.08); }
+  50%       { transform: rotate(-4deg) scale(1.04); }
+  75%       { transform: rotate(4deg)  scale(1.08); }
+}
+
+/* ----------------------------------------------------------------
+   QUESTION TEXT
+   ---------------------------------------------------------------- */
+.question-text {
+  font-size: clamp(1.25rem, 5vw, 1.65rem);
+  line-height: 1.55;
+  color: var(--text-dark);
+  font-weight: normal;
+  font-style: italic;
+}
+
+.highlight {
+  font-style: normal;
+  font-weight: bold;
+  background: linear-gradient(90deg, var(--pink-deep), var(--purple-deep));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ----------------------------------------------------------------
+   BUTTONS — shared base style
+   ---------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.02rem;
+}
+
+/* The "Yes / Go ahead" button */
+.btn-yes {
+  background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+  color: var(--white);
+  box-shadow: 0 4px 20px rgba(196, 80, 145, 0.35);
+}
+
+.btn-yes:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 28px rgba(124, 58, 237, 0.4);
+}
+
+.btn-yes:active {
+  transform: scale(0.97);
+}
+
+/* Restart button (lighter style) */
+.btn-restart {
+  background: var(--purple-light);
+  color: var(--purple-deep);
+  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.15);
+  font-size: 0.9rem;
+  padding: 0.65rem 1.5rem;
+}
+
+.btn-restart:hover {
+  background: var(--purple-mid);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ----------------------------------------------------------------
+   THE RUNAWAY BUTTON — CSS-only chaos
+   ✏️  You can change where it flies to by editing the translate values
+   ---------------------------------------------------------------- */
+.choices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  /* Extra space so the runaway button doesn't clip the card */
+  min-height: 160px;
+  position: relative;
+}
+
+/* Wrapper gives us a stable hover target region */
+.runaway-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* The "No" button — red/muted look */
+.btn-no {
+  background: linear-gradient(135deg, #f9a8d4, #fca5a5);
+  color: var(--text-dark);
+  box-shadow: 0 4px 16px rgba(249, 168, 212, 0.4);
+  cursor: not-allowed;
+  width: 100%;
+  max-width: 260px;
+  /* Start visible */
+  transition: transform 0.25s cubic-bezier(.36,.07,.19,.97),
+              opacity   0.25s,
+              box-shadow 0.2s;
+}
+
+/* On hover: shake AND teleport to a random corner of the screen */
+.btn-no:hover {
+  /* Shake the button */
+  animation: shakeRun 0.4s ease forwards;
+  /* Then immediately jump far away */
+  transform: translate(180px, -220px) rotate(25deg) scale(0.6);
+  opacity: 0.15;
+  box-shadow: none;
+  pointer-events: none; /* impossible to re-hover once it's gone */
+}
+
+/* After hover leaves (button reappears in place briefly before you hover again) */
+
+@keyframes shakeRun {
+  0%  { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-8px, 4px) rotate(-5deg); }
+  20% { transform: translate(10px, -6px) rotate(5deg); }
+  30% { transform: translate(-12px, 2px) rotate(-8deg); }
+  40% { transform: translate(14px, -4px) rotate(7deg); }
+  50% { transform: translate(-6px, 8px) rotate(-4deg); }
+  60% { transform: translate(8px, -10px) rotate(6deg); }
+  70% { transform: translate(-10px, 6px) rotate(-5deg); }
+  80% { transform: translate(180px, -80px) rotate(15deg) scale(0.8); }
+  100%{ transform: translate(180px, -220px) rotate(25deg) scale(0.6); }
+}
+
+/* Mobile: fly in a different direction so it stays within viewport feel */
+@media (max-width: 480px) {
+  .btn-no:hover {
+    transform: translate(100px, -160px) rotate(30deg) scale(0.5);
+  }
+  @keyframes shakeRun {
+    0%  { transform: translate(0, 0) rotate(0deg); }
+    15% { transform: translate(-6px, 3px) rotate(-4deg); }
+    30% { transform: translate(8px, -5px) rotate(5deg); }
+    50% { transform: translate(-8px, 5px) rotate(-6deg); }
+    70% { transform: translate(6px, -8px) rotate(4deg); }
+    85% { transform: translate(80px, -60px) rotate(20deg) scale(0.7); }
+    100%{ transform: translate(100px, -160px) rotate(30deg) scale(0.5); }
+  }
+}
+
+/* ----------------------------------------------------------------
+   HINT TEXT (the little joke under the buttons)
+   ---------------------------------------------------------------- */
+.hint {
+  font-size: 0.78rem;
+  color: var(--text-mid);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+/* ----------------------------------------------------------------
+   FINAL PAGE — hearts burst animation
+   ---------------------------------------------------------------- */
+.hearts-burst {
+  display: flex;
+  gap: 0.4rem;
+  font-size: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hearts-burst span {
+  display: inline-block;
+  animation: heartPop 1.2s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* Stagger each heart with nth-child delays */
+.hearts-burst span:nth-child(1) { animation-delay: 0.0s; }
+.hearts-burst span:nth-child(2) { animation-delay: 0.1s; }
+.hearts-burst span:nth-child(3) { animation-delay: 0.2s; }
+.hearts-burst span:nth-child(4) { animation-delay: 0.3s; }
+.hearts-burst span:nth-child(5) { animation-delay: 0.4s; }
+.hearts-burst span:nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes heartPop {
+  from { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60%  { transform: scale(1.3) rotate(5deg);  opacity: 1; }
+  to   { transform: scale(1)   rotate(0deg);  opacity: 1; }
+}
+
+/* ----------------------------------------------------------------
+   FINAL TEXT — the dramatic big confession
+   ---------------------------------------------------------------- */
+.final-text {
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  line-height: 1.4;
+  color: var(--text-dark);
+  font-weight: normal;
+  font-style: italic;
+}
+
+.name-pop {
+  display: inline-block;
+  font-style: normal;
+  font-weight: bold;
+  background: linear-gradient(90deg, var(--pink-deep), var(--purple-deep), var(--pink-deep));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+  font-size: 1.15em;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.final-subtitle {
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  color: var(--text-mid);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.closing-note {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  font-style: italic;
+  opacity: 0.8;
+  border-top: 1px dashed var(--pink-mid);
+  padding-top: 1rem;
+  width: 100%;
+}
+
+/* ----------------------------------------------------------------
+   RESPONSIVE / MOBILE
+   ---------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .card {
+    padding: 2rem 1.4rem 1.8rem;
+    border-radius: 1.4rem;
+  }
+
+  .big-emoji { font-size: 2.8rem; }
+
+  .question-text { font-size: 1.15rem; }
+
+  .btn {
+    font-size: 0.92rem;
+    padding: 0.75rem 1.6rem;
+  }
+
+  .final-text { font-size: 1.35rem; }
+}
+
+/* ================================================================
+   END OF stylesheet
+   ✏️  To change colors globally, edit the :root variables at the top.
+   To change text, edit index.html — every editable bit is commented.
+   ================================================================ */
