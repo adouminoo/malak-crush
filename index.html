@@ -26,84 +26,56 @@
   <section class="page" id="page1">
     <div class="card">
       <div class="sparkle-row" aria-hidden="true">✦ ✧ ✦ ✧ ✦</div>
-      <!-- ✏️ Change the big emoji here -->
       <div class="big-emoji">🌸</div>
-      <!-- ✏️ Change the main question text here -->
       <h1 class="question-text">
         Malak,<br/>
         <span class="highlight">nti crush dyali</span><br/>
         wa ta daba<br/>
         7al y7dar?
       </h1>
-      <!-- ✏️ Change the button text here -->
-      <a href="#page2" class="btn btn-yes">
-        Ok daba ndiro 7al 💕
-      </a>
+      <a href="#page2" class="btn btn-yes">Ok daba ndiro 7al 💕</a>
       <div class="sparkle-row" aria-hidden="true">✧ ✦ ✧ ✦ ✧</div>
     </div>
   </section>
 
-  <!-- PAGE 2 — THE CHOICE
-       The runaway button uses a hidden checkbox trick so it works on mobile tap.
-       Tapping the label (styled as the button) checks the checkbox,
-       which triggers the CSS :checked sibling selector to fling the button away. -->
+  <!-- PAGE 2 — THE CHOICE -->
   <section class="page" id="page2">
     <div class="card">
       <div class="sparkle-row" aria-hidden="true">✦ ✧ ✦ ✧ ✦</div>
-      <!-- ✏️ Change the emoji here -->
       <div class="big-emoji">🤭</div>
-      <!-- ✏️ Change the sub-question text here -->
       <h2 class="question-text">
         Yallah,<br/>
         <span class="highlight">chnahowa had l7al?</span>
       </h2>
 
       <div class="choices">
-        <!-- Hidden checkbox — the CSS engine listens for :checked on this -->
-        <input type="checkbox" id="runaway-trigger" class="runaway-check" />
-
-        <!-- ✏️ Change the "no" button text here -->
-        <!-- The <label> looks like a button; tapping it checks the box above -->
-        <label for="runaway-trigger" class="btn btn-no" id="noBtn">
-          makan7mlkch 🚫
-        </label>
-
-        <!-- ✏️ Change the "yes" button text here -->
-        <a href="#page3" class="btn btn-yes">
-          hehehheehehe nchdek nbosk 😘
-        </a>
+        <!-- ✏️ "No" button — animates on :active (press/tap), works on mobile -->
+        <a href="#page2" class="btn btn-no">makan7mlkch 🚫</a>
+        <!-- ✏️ "Yes" button -->
+        <a href="#page3" class="btn btn-yes">hehehheehehe nchdek nbosk 😘</a>
       </div>
 
       <!-- ✏️ Change or remove this hint -->
       <p class="hint">* had button ma kayhmlch ghi kolchi 🙈</p>
-
       <div class="sparkle-row" aria-hidden="true">✧ ✦ ✧ ✦ ✧</div>
     </div>
   </section>
 
-  <!-- FINAL PAGE — THE DRAMATIC CONFESSION -->
+  <!-- FINAL PAGE -->
   <section class="page" id="page3">
     <div class="card card-final">
-      <!-- Animated hearts burst -->
       <div class="hearts-burst" aria-hidden="true">
         <span>💖</span><span>💗</span><span>💕</span>
         <span>💓</span><span>💞</span><span>💝</span>
       </div>
-      <!-- ✏️ Change the final dramatic message here -->
       <h1 class="final-text">
         AHHH
         <span class="name-pop">YA MALAK</span>,
         <span class="name-pop">YA MALAK</span>,
         <span class="name-pop">YA MALAK</span>,
       </h1>
-      <!-- ✏️ Change the second line of the final message here -->
-      <p class="final-subtitle">
-        glt lik AI howa rebna 🤲✨
-      </p>
-      <!-- Sparkle footer -->
-      <div class="sparkle-row big-sparkle" aria-hidden="true">
-        ✦ ✧ ✦ 💕 ✦ ✧ ✦
-      </div>
+      <p class="final-subtitle">glt lik AI howa rebna 🤲✨</p>
+      <div class="sparkle-row big-sparkle" aria-hidden="true">✦ ✧ ✦ 💕 ✦ ✧ ✦</div>
     </div>
   </section>
 
